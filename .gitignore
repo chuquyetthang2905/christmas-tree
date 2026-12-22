@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.log
+
+# bí mật & ảnh người dùng
+.env
+.env.*
+!.env.example
+data/
+
+# tài nguyên tải về / sinh ra (xem scripts/fetch-assets.sh)
+public/mediapipe/wasm/
+public/mediapipe/*.task
+public/hdri/*.hdr
+public/models/*.glb
+public/models/manifest.json
+public/audio/*
+!public/audio/README.txt
