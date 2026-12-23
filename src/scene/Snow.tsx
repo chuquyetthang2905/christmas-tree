@@ -10,7 +10,7 @@ export function Snow({ count }: { count: number }) {
     const pos = new Float32Array(count * 3);
     const seed = new Float32Array(count);
     for (let i = 0; i < count; i++) {
-      pos.set([(rand() - 0.5) * 50, rand() * 26, (rand() - 0.5) * 50], i * 3);
+      pos.set([(rand() - 0.5) * 70, rand() * 30, (rand() - 0.5) * 70], i * 3);
       seed[i] = rand();
     }
     const g = new THREE.BufferGeometry();
@@ -30,9 +30,9 @@ export function Snow({ count }: { count: number }) {
           void main() {
             vec3 p = position;
             float speed = 0.5 + aSeed * 0.9;
-            p.y = mod(p.y - uTime * speed, 26.0) - 0.5;
+            p.y = mod(p.y - uTime * speed, 30.0) - 0.5;
             p.x += sin(uTime * 0.6 + aSeed * 30.0) * 0.7 + uTime * 0.15 * (aSeed - 0.3);
-            p.x = mod(p.x + 25.0, 50.0) - 25.0;
+            p.x = mod(p.x + 35.0, 70.0) - 35.0;
             p.z += cos(uTime * 0.45 + aSeed * 17.0) * 0.6;
             vec4 mv = modelViewMatrix * vec4(p, 1.0);
             gl_PointSize = (40.0 + aSeed * 70.0) * uPixelRatio / max(-mv.z, 0.5);

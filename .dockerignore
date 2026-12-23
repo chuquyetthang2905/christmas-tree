@@ -21,3 +21,4 @@ docker-compose*.yml
 Caddyfile
 README.md
 server/*.test.mjs
+tests/

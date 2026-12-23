@@ -1,19 +1,12 @@
-/** Kiểm tra tài nguyên tuỳ chọn có tồn tại không (thiếu thì dùng phương án dựng bằng hình học). */
-export interface ModelManifest {
-  gifts?: string[];
-  cabin?: string;
-  locomotive?: string;
-  wagon?: string;
-}
+/** Kiểm tra tài nguyên tuỳ chọn có tồn tại không (thiếu thì ẩn tính năng hoặc dùng phương án dựng bằng hình học). */
+import { HOUSE_MODELS } from './scene/world';
 
 export interface AssetInfo {
-  hdri: string | null;
   music: string | null;
   gestureModel: boolean;
-  models: ModelManifest | null;
+  /** model nhà GLB có sẵn: tên => URL */
+  houses: Record<string, string>;
 }
-
-const SAFE_FILE = /^[a-zA-Z0-9._-]+\.glb$/;
 
 async function exists(url: string): Promise<boolean> {
   try {
@@ -25,36 +18,16 @@ async function exists(url: string): Promise<boolean> {
   }
 }
 
-async function loadManifest(): Promise<ModelManifest | null> {
-  try {
-    const r = await fetch('/models/manifest.json', { cache: 'no-cache' });
-    if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) return null;
-    const m = (await r.json()) as ModelManifest;
-    const clean = (f?: string) => (typeof f === 'string' && SAFE_FILE.test(f) ? `/models/${f}` : undefined);
-    const out: ModelManifest = {
-      gifts: Array.isArray(m.gifts) ? m.gifts.map(clean).filter((x): x is string => !!x).slice(0, 12) : undefined,
-      cabin: clean(m.cabin),
-      locomotive: clean(m.locomotive),
-      wagon: clean(m.wagon),
-    };
-    // chỉ giữ file thật sự tồn tại
-    const check = async (u?: string) => (u && (await exists(u)) ? u : undefined);
-    out.cabin = await check(out.cabin);
-    out.locomotive = await check(out.locomotive);
-    out.wagon = await check(out.wagon);
-    if (out.gifts) out.gifts = (await Promise.all(out.gifts.map(check))).filter((x): x is string => !!x);
-    return out;
-  } catch {
-    return null;
-  }
-}
-
 export async function probeAssets(): Promise<AssetInfo> {
-  const [hdri, music, gestureModel, models] = await Promise.all([
-    exists('/hdri/night_1k.hdr'),
+  const houseUrl = (n: string) => `/models/houses/${n}.glb`;
+  const [music, gestureModel, ...houseOk] = await Promise.all([
     exists('/audio/music.mp3'),
     exists('/mediapipe/gesture_recognizer.task'),
-    loadManifest(),
+    ...HOUSE_MODELS.map((n) => exists(houseUrl(n))),
   ]);
-  return { hdri: hdri ? '/hdri/night_1k.hdr' : null, music: music ? '/audio/music.mp3' : null, gestureModel, models };
+  const houses: Record<string, string> = {};
+  HOUSE_MODELS.forEach((n, i) => {
+    if (houseOk[i]) houses[n] = houseUrl(n);
+  });
+  return { music: music ? '/audio/music.mp3' : null, gestureModel, houses };
 }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Billboard } from '@react-three/drei';
 import * as THREE from 'three';
-import { motion } from '../motion';
+import { motion, nightAmount } from '../motion';
 import { STAR_Y } from './treeMath';
 
 function starGeometry() {
@@ -26,9 +26,10 @@ function starGeometry() {
 export function Star({ light }: { light: boolean }) {
   const group = useRef<THREE.Group>(null);
   const star = useRef<THREE.Mesh>(null);
+  const lamp = useRef<THREE.PointLight>(null);
   const geometry = useMemo(starGeometry, []);
   const material = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#ffd76a', emissive: '#ffb300', emissiveIntensity: 2.6, metalness: 0.85, roughness: 0.25 }),
+    () => new THREE.MeshStandardMaterial({ color: '#ffd76a', emissive: '#ffb300', emissiveIntensity: 2.6, metalness: 0.9, roughness: 0.22 }),
     [],
   );
   const halo = useMemo(
@@ -69,8 +70,11 @@ export function Star({ light }: { light: boolean }) {
       group.current.position.y = STAR_Y + motion.scatter * 3 + Math.sin(t * 1.2) * 0.06;
     }
     if (star.current) star.current.rotation.y += dt * 0.8;
+    const night = nightAmount();
+    material.emissiveIntensity = 0.25 + night * 2.6;
     halo.uniforms.uTime.value = t;
-    halo.uniforms.uI.value = g * (0.9 + Math.sin(t * 3) * 0.1);
+    halo.uniforms.uI.value = g * night * (0.75 + Math.sin(t * 1.5) * 0.08);
+    if (lamp.current) lamp.current.intensity = 14 * night * g;
   });
 
   return (
@@ -81,7 +85,7 @@ export function Star({ light }: { light: boolean }) {
           <planeGeometry args={[7, 7]} />
         </mesh>
       </Billboard>
-      {light && <pointLight color="#ffcf6b" intensity={18} distance={14} decay={2} />}
+      {light && <pointLight ref={lamp} color="#ffcf6b" intensity={14} distance={14} decay={2} />}
     </group>
   );
 }

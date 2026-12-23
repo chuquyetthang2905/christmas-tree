@@ -103,7 +103,7 @@ export function Fireworks({ bursts, perBurst }: { bursts: number; perBurst: numb
     const u = material.uniforms;
     u.uTime.value = t;
     u.uPixelRatio.value = dpr;
-    if (motion.grow <= 0) return;
+    if (motion.grow <= 0 || motion.day > 0.5) return; // pháo hoa chỉ bắn ban đêm
     const s = sched.current;
     if (t >= s.next) {
       const r = s.rand;

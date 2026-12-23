@@ -2,33 +2,56 @@ export type Tier = 'low' | 'medium' | 'high';
 
 export interface QualitySettings {
   tier: Tier;
-  particles: number;
+  /** pixelRatio tối đa 1.5 */
+  dpr: [number, number];
+  shadows: boolean;
+  bloom: boolean;
+  lakeReflector: boolean;
+  aurora: boolean;
+  terrainSegments: number;
+  mountainSegments: number;
+  forest: number;
+  iceSpikes: number;
+  /** số hạt tán lá */
+  foliage: number;
   lights: number;
   ornaments: number;
+  /** hạt lấp lánh bạc quanh cây */
+  sparkles: number;
+  /** đèn trời bay lên ban đêm */
+  lanterns: number;
   snow: number;
-  stars: number;
-  polaroids: number;
+  houses: number;
+  smokePerHouse: number;
+  snowmen: number;
+  reindeer: number;
+  trail: number;
+  photos: number;
   fireworkBursts: number;
   fireworkParticles: number;
-  dpr: [number, number];
-  bloom: boolean;
-  reflector: boolean;
-  ribbonSegments: number;
-  sphereSegments: number;
 }
 
 export const QUALITY: Record<Tier, QualitySettings> = {
   high: {
-    tier: 'high', particles: 22000, lights: 320, ornaments: 150, snow: 2600, stars: 4000, polaroids: 60,
-    fireworkBursts: 8, fireworkParticles: 220, dpr: [1, 2], bloom: true, reflector: true, ribbonSegments: 600, sphereSegments: 24,
+    tier: 'high', dpr: [1, 1.5], shadows: true, bloom: true, lakeReflector: true, aurora: true,
+    terrainSegments: 150, mountainSegments: 200, forest: 300, iceSpikes: 56, foliage: 16000,
+    lights: 260, ornaments: 96, sparkles: 260, lanterns: 36, snow: 2200,
+    houses: 6, smokePerHouse: 36, snowmen: 4, reindeer: 6, trail: 420, photos: 60,
+    fireworkBursts: 6, fireworkParticles: 160,
   },
   medium: {
-    tier: 'medium', particles: 13000, lights: 220, ornaments: 100, snow: 1400, stars: 2500, polaroids: 40,
-    fireworkBursts: 6, fireworkParticles: 150, dpr: [1, 1.5], bloom: true, reflector: false, ribbonSegments: 360, sphereSegments: 16,
+    tier: 'medium', dpr: [1, 1.25], shadows: true, bloom: true, lakeReflector: false, aurora: true,
+    terrainSegments: 110, mountainSegments: 140, forest: 190, iceSpikes: 40, foliage: 11000,
+    lights: 200, ornaments: 78, sparkles: 160, lanterns: 24, snow: 1200,
+    houses: 6, smokePerHouse: 24, snowmen: 4, reindeer: 6, trail: 300, photos: 40,
+    fireworkBursts: 4, fireworkParticles: 120,
   },
   low: {
-    tier: 'low', particles: 6000, lights: 140, ornaments: 60, snow: 600, stars: 1200, polaroids: 24,
-    fireworkBursts: 3, fireworkParticles: 90, dpr: [1, 1], bloom: false, reflector: false, ribbonSegments: 200, sphereSegments: 12,
+    tier: 'low', dpr: [0.75, 1], shadows: false, bloom: false, lakeReflector: false, aurora: false,
+    terrainSegments: 70, mountainSegments: 96, forest: 100, iceSpikes: 24, foliage: 7000,
+    lights: 140, ornaments: 54, sparkles: 90, lanterns: 14, snow: 500,
+    houses: 4, smokePerHouse: 14, snowmen: 3, reindeer: 4, trail: 160, photos: 24,
+    fireworkBursts: 2, fireworkParticles: 80,
   },
 };
 
@@ -60,6 +83,6 @@ export function detectTier(): Tier {
   }
 
   if (software || cores <= 2 || mem <= 2 || reduced) return 'low';
-  if (mobile) return cores >= 8 && mem >= 6 ? 'medium' : cores >= 6 ? 'medium' : 'low';
+  if (mobile) return cores >= 8 && mem >= 6 ? 'medium' : 'low';
   return cores >= 8 ? 'high' : 'medium';
 }

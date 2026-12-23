@@ -1,20 +1,43 @@
 # 🎄 Cây thông Noel 3D — món quà Giáng Sinh
 
-Website cây thông Noel 3D gồm hàng chục nghìn hạt sáng đa màu, ảnh polaroid treo trên cây, pháo hoa và điều khiển bằng cử chỉ tay.
+Website cây thông Noel 3D giữa một ngôi làng châu Âu trên cao nguyên tuyết: cây nhiều tầng, đèn ấm nhấp nháy, ngày/đêm, ông già Noel cưỡi xe tuần lộc, người tuyết, ảnh với 6 kiểu khung và 6 kiểu trưng bày, điều khiển bằng cử chỉ tay.
 Chạy mượt trên điện thoại, triển khai lên VPS bằng Docker kèm HTTPS tự động.
 
 ## Tính năng
 
 | Nhóm | Chi tiết |
 |---|---|
-| Cây | 6k–22k hạt shader đa màu xếp xoắn ốc 9 nhánh, cây mọc từ gốc lên ngọn, nút **Tung / Ghép** |
-| Trang trí | Quả châu kim loại (InstancedMesh), 3 dây đèn nhấp nháy, 2 dải ruy băng phát sáng, ngôi sao có hào quang và tia sáng |
-| Không khí | HDRI trời đêm (Poly Haven, CC0), tuyết rơi, sao, sàn phản chiếu, pháo hoa bằng hạt GPU, bloom |
-| Cảnh | Quà, nhà gỗ, tàu hoả chạy quanh gốc (dùng model Kenney nếu có, thiếu thì dựng bằng hình học) |
-| Ảnh | Upload nhiều ảnh cùng lúc (JPEG/PNG/WebP/**HEIC**), nén ngay trên máy, xoay đúng chiều, treo dạng polaroid, bấm để phóng to kèm lời nhắn, sửa lời nhắn, xoá ảnh |
-| Mở đầu | Màn "Gửi [tên]" có nút **Mở quà**: phát nhạc, cây mọc lên, pháo hoa, hiện lời chúc |
-| Cử chỉ | Bật webcam khi muốn: 🖐 xoè tay = tung, ✊ nắm tay = ghép, ✌️ = pháo hoa, đưa tay sang trái/phải = xoay cây |
-| Hiệu năng | Tự nhận diện máy (3 mức Cao/Vừa/Nhẹ); FPS thấp thì tự giảm tiếp. Ép mức bằng `?q=low` / `?q=medium` / `?q=high` |
+| Cây | Cây hạt kiểu "tung ⇄ ghép": 7k–16k hạt xanh ngọc lục bảo rải đều theo diện tích mặt nón (không chói ở ngọn/lõi), ánh kim tuyến lấp lánh; 140–260 đèn 4 màu nhấp nháy dịu; hộp quà, quả châu, kẹo gậy xoay chậm; hạt lấp lánh bạc bay quanh; 3 dải ruy băng vàng xoắn quanh cây có đốm sáng chạy và kim tuyến (sáng cả ngày lẫn đêm), sóng sáng quét từ gốc lên ngọn mỗi 7 giây, quầng sáng phía sau cây ban đêm; sao vàng 3D có hào quang. Cây mọc từ gốc lên, nút **Tung / Ghép** |
+| Ngày / đêm | Nút ☀️/🌙 chuyển mượt trong 2 giây. Ngày: trời xanh nhạt, nắng, tắt mọi đèn và bloom. Đêm: trời xanh thẫm, trăng, sao, cực quang nhẹ, đèn cây và cửa sổ sáng ấm |
+| Bối cảnh | Cao nguyên tuyết gồ ghề, 3 lớp núi tuyết/băng 360°, sương mù tạo chiều sâu, hồ băng phản chiếu, rừng thông nhỏ, cột băng, tuyết rơi |
+| Làng | 6 ngôi nhà mô hình 3D (glTF, CC0) đặt vòng xa ~24 m để cây thông là tâm điểm; mái tự phủ tuyết theo hướng bề mặt, đèn lồng trước cửa, cửa sổ sáng ban đêm. Thiếu file model thì tự dùng nhà dựng thủ tục |
+| Bầu trời | Đêm: đèn trời (đèn lồng giấy) bay lên lấp lánh, trôi theo gió. Ngày: khinh khí cầu nhiều màu bay vòng xa, lửa đốt nhấp nháy |
+| Ông già Noel | Xe trượt + túi quà + 6 tuần lộc chạy chân, nhấp nhô lệch nhịp; bay quỹ đạo số 8 quanh cây và làng, đổi độ cao, nghiêng khi vào cua, có vệt tuyết lấp lánh. Ban đêm: dây bóng đèn nhiều màu quanh xe, càng trượt phát sáng, đèn lồng chiếu sáng tuần lộc, mũi đỏ tuần lộc dẫn đầu. Nút 🎁 để thả quà xuống |
+| Người tuyết | 4 người tuyết khác nhau (khăn, mũ, mũi cà rốt), thỉnh thoảng vẫy tay; bấm vào thì nhảy lên |
+| Ảnh | Upload nhiều ảnh (JPEG/PNG/WebP/**HEIC**), nén trên máy. Nút 📸: 6 kiểu khung dạng mô hình 3D (polaroid, khung gỗ vát cạnh, khung vàng baroque oval, quả cầu tuyết thuỷ tinh, hộp quà có nơ, quả châu treo — hoặc trộn lẫn) × 6 kiểu trưng bày (treo trên cây, băng chuyền, xoắn ốc, lật album, trái tim, trình chiếu toàn màn hình). Bấm ảnh để phóng to mượt, vuốt / phím ← → để đổi ảnh |
+| Mở đầu | Màn hình tải có thanh tiến độ, rồi màn "Gửi [tên]" có nút **Mở quà**: phát nhạc, cây mọc lên, pháo hoa, hiện lời chúc |
+| Cử chỉ | Bật webcam khi muốn (xem bảng dưới). Không có camera thì mọi thứ vẫn dùng được bằng chuột / chạm |
+| Hiệu năng | Tự nhận diện máy (3 mức Cao/Vừa/Nhẹ); FPS thấp thì tự giảm tiếp. Ép mức bằng `?q=low` / `?q=medium` / `?q=high` (thêm `&lock=1` để không tự giảm) |
+
+### Cử chỉ tay
+
+Giữ yên ~0,3 giây để kích hoạt; mỗi cử chỉ có thời gian chờ để không bắn lặp; toạ độ tay được làm mượt.
+
+| Cử chỉ | Tác dụng |
+|---|---|
+| 🤏 Chụm ngón cái + trỏ | Mở ảnh đang chọn |
+| 👈 👉 Vuốt trái / phải | Đổi ảnh (cả khi đang phóng to) |
+| 👆 👇 Vuốt lên / xuống | Ban ngày / ban đêm |
+| 🖐️ Xoè tay + di chuyển chậm | Xoay cảnh |
+| 🙌 Hai tay ra xa / lại gần | Phóng to / thu nhỏ |
+| ✌️ Chữ V | Đổi kiểu khung ảnh |
+| ✊ Nắm tay | Ghép cây + đưa ảnh về cây + đóng ảnh |
+| 👍 Ngón cái | Ông già Noel thả quà + pháo hoa |
+| ☝️ Chỉ lên | Tung cây |
+
+So với bản đầu: xoè tay giờ là **xoay** (tung chuyển sang ☝️), chữ V giờ là **đổi khung** (pháo hoa chuyển sang 👍).
+
+Nhận diện chạy ở 640×480, ~20 lần/giây, trong **Web Worker** (ưu tiên GPU; nếu GPU trong worker bị treo thì tự chuyển CPU; trình duyệt không hỗ trợ worker thì chạy ở luồng chính).
 
 Có hai vai trò:
 - **Mã xem** (`VIEW_CODE`): người nhận chỉ xem.
@@ -32,7 +55,7 @@ git clone <repo> xmas && cd xmas
 # 1. Tải tài nguyên bên thứ ba (có kiểm tra SHA-256)
 sh scripts/fetch-assets.sh
 
-# 2. (tuỳ chọn) nhạc nền: public/audio/music.mp3 ; model Kenney: xem public/models/README.txt
+# 2. (tuỳ chọn) nhạc nền: public/audio/music.mp3
 
 # 3. Cấu hình
 cp .env.example .env && chmod 600 .env
@@ -75,16 +98,18 @@ cp .env.example .env   # thêm COOKIE_SECURE=false và TRUST_PROXY=0 khi chạy 
 npm run build && npm run dev:server   # http://localhost:3000  (bản build + API)
 npm run dev                           # http://localhost:5173  (Vite HMR, proxy /api -> :3000)
 npm run test:server                   # 10 bài kiểm thử bảo mật/API
+npm run test:gesture                  # 8 bài kiểm thử diễn giải cử chỉ (giữ 0,3 s, cooldown, vuốt, xoay, zoom)
 ```
 
 ### Cấu trúc
 
 ```
 server/            Express: xác thực, giới hạn thử, xử lý ảnh (sharp + libheif), lưu trữ
-src/scene/         Cảnh 3D (R3F): TreeParticles, StringLights, Ornaments, Ribbons, Star,
-                   Polaroids, Scenery, Snow, Fireworks, Floor, Experience
-src/gesture/       MediaPipe Gesture Recognizer (nạp chậm, chỉ khi bật camera)
-src/ui/            Đăng nhập, Mở quà/Lời chúc, Modal ảnh, Quản lý ảnh, Cử chỉ
+src/scene/         Cảnh 3D (R3F): Tree, Star, Sky, DayNight, Terrain, Village, Santa, Snowmen,
+                   Photos, Snow, Fireworks, Experience; geom.ts gộp khối thành 1 draw call
+src/gesture/       interpret.ts (logic cử chỉ, có test), worker.ts (MediaPipe trong Web Worker), gestures.ts
+src/ui/            Đăng nhập, Tải, Mở quà/Lời chúc, Lightbox ảnh, Trình chiếu, Bảng khung ảnh, Quản lý ảnh, Cử chỉ
+tests/             Kiểm thử cử chỉ
 scripts/           fetch-assets.sh (có checksum), copy-mediapipe.mjs
 ```
 
@@ -104,7 +129,7 @@ scripts/           fetch-assets.sh (có checksum), copy-mediapipe.mjs
   - tên file là 128 bit ngẫu nhiên, ID được kiểm tra bằng regex nên không có path traversal
   - tối đa 2 ảnh được xử lý cùng lúc; lời nhắn bị cắt 300 ký tự và loại ký tự điều khiển
 - **HEIC:** giải mã bằng libheif chạy trong WebAssembly (có sandbox). Đã thử với 124 file trong kho fuzzing của libheif: 4 file hợp lệ chuyển đổi đúng, 120 file hỏng/độc hại bị từ chối, không crash, RAM đỉnh khoảng 100 MB.
-- **CSP chặt**, mọi tài nguyên (font, HDRI, wasm/model MediaPipe, ảnh) đều từ chính domain:
+- **CSP chặt**, mọi tài nguyên (font, wasm/model MediaPipe, ảnh; bầu trời và ánh sáng môi trường dựng bằng shader nên không cần HDRI) đều từ chính domain:
   `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; …`
   - `'wasm-unsafe-eval'` bắt buộc cho WebAssembly của MediaPipe; không có `unsafe-eval` hay `unsafe-inline`.
 - **Header khác:** HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` chỉ cho phép camera của chính site, `noindex`.
@@ -130,10 +155,9 @@ scripts/           fetch-assets.sh (có checksum), copy-mediapipe.mjs
 
 | Tài nguyên | Nguồn | Giấy phép |
 |---|---|---|
-| HDRI "Rogland Clear Night" | Greg Zaal — polyhaven.com | CC0 |
 | Gesture Recognizer model + wasm | Google MediaPipe | Apache-2.0 |
 | Font Dancing Script, Be Vietnam Pro | Google Fonts qua @fontsource (tự host) | OFL-1.1 |
-| Holiday Kit (tuỳ chọn) | kenney.nl | CC0 |
+| 6 mô hình nhà (Fantasy House, Town House, House, Houses — Quaternius; Cottage, Cabin — CreativeTrio) | poly.pizza, tải bởi `fetch-assets.sh` (kiểm SHA-256) | CC0 |
 | Nhạc nền | do bạn tự cung cấp | bạn chịu trách nhiệm |
 
-Mã nguồn viết mới hoàn toàn. Hai repo tham khảo (`moleculemmeng020425/christmas-tree`, không có license; `ektogamat/christmas-threejs`, MIT) chỉ được đọc để tham khảo ý tưởng, không sao chép mã hay tài nguyên.
+Mã nguồn viết mới hoàn toàn; các mô hình 3D còn lại (cây, xe trượt, tuần lộc, người tuyết, núi, khung ảnh, đèn trời, khinh khí cầu) được dựng bằng hình học thủ tục. Hai repo tham khảo (`moleculemmeng020425/christmas-tree`, không có license; `ektogamat/christmas-threejs`, MIT) chỉ được đọc để tham khảo ý tưởng, không sao chép mã hay tài nguyên.
