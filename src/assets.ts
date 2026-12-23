@@ -1,8 +1,10 @@
 /** Kiểm tra tài nguyên tuỳ chọn có tồn tại không (thiếu thì ẩn tính năng hoặc dùng phương án dựng bằng hình học). */
 import { HOUSE_MODELS } from './scene/world';
+import { YOUTUBE_ID } from './music';
 
 export interface AssetInfo {
-  music: string | null;
+  /** URL file nhạc cục bộ, hoặc 'youtube' nếu dùng trình phát YouTube nhúng */
+  music: string;
   gestureModel: boolean;
   /** model nhà GLB có sẵn: tên => URL */
   houses: Record<string, string>;
@@ -29,5 +31,5 @@ export async function probeAssets(): Promise<AssetInfo> {
   HOUSE_MODELS.forEach((n, i) => {
     if (houseOk[i]) houses[n] = houseUrl(n);
   });
-  return { music: music ? '/audio/music.mp3' : null, gestureModel, houses };
+  return { music: music ? '/audio/music.mp3' : YOUTUBE_ID ? 'youtube' : '', gestureModel, houses };
 }

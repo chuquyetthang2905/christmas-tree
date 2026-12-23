@@ -20,12 +20,13 @@ app.set('etag', 'strong');
 // ---------- Header bảo mật ----------
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'wasm-unsafe-eval'", // wasm-unsafe-eval: bắt buộc cho WebAssembly của MediaPipe
+  "script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com", // wasm-unsafe-eval: bắt buộc cho WebAssembly của MediaPipe
   "style-src 'self'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
   "connect-src 'self' blob: data:", // blob:/data: cho texture nội bộ do three.js/GLTFLoader tạo
   "media-src 'self' blob:",
+  'frame-src https://www.youtube-nocookie.com https://www.youtube.com', // trình phát YouTube nhúng cho nhạc nền
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'none'",

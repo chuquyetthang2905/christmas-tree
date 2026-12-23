@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { api, ApiError, type Me, type Photo, type Role } from './api';
 import { probeAssets, type AssetInfo } from './assets';
 import { dropGift, gallery, motion, setCursor, setDay, setPhotoMode, setScatter, startGrow, stepPhoto } from './motion';
+import { createYouTubeMusic, YOUTUBE_ID, type MusicPlayer } from './music';
 import { detectTier, QUALITY, type Tier } from './quality';
 import { Login } from './ui/Login';
 import { Intro, WishCard } from './ui/Intro';
@@ -15,6 +16,16 @@ import { Slideshow } from './ui/Slideshow';
 const Experience = lazy(() => import('./scene/Experience').then((m) => ({ default: m.Experience })));
 const AdminPanel = lazy(() => import('./ui/AdminPanel').then((m) => ({ default: m.AdminPanel })));
 const GesturePanel = lazy(() => import('./ui/GesturePanel').then((m) => ({ default: m.GesturePanel })));
+
+function makeMusic(src: string): MusicPlayer {
+  if (src !== 'youtube') {
+    const a = new Audio(src);
+    a.loop = true;
+    a.volume = 0.55;
+    return a;
+  }
+  return createYouTubeMusic(YOUTUBE_ID);
+}
 
 type Phase = 'loading' | 'login' | 'intro' | 'main';
 
@@ -36,7 +47,7 @@ export default function App() {
   const [showAdmin, setShowAdmin] = useState(false);
   const [gestureOn, setGestureOn] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
-  const audio = useRef<HTMLAudioElement | null>(null);
+  const audio = useRef<MusicPlayer | null>(null);
 
   const loadSession = useCallback(async () => {
     try {
@@ -65,9 +76,7 @@ export default function App() {
 
   const open = () => {
     if (assets?.music) {
-      const a = new Audio(assets.music);
-      a.loop = true;
-      a.volume = 0.55;
+      const a = makeMusic(assets.music);
       audio.current = a;
       a.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false));
     }
@@ -77,10 +86,9 @@ export default function App() {
   };
 
   const toggleMusic = () => {
-    const a = audio.current ?? (assets?.music ? new Audio(assets.music) : null);
+    const a = audio.current ?? (assets?.music ? makeMusic(assets.music) : null);
     if (!a) return;
     audio.current = a;
-    a.loop = true;
     if (a.paused) a.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false));
     else {
       a.pause();

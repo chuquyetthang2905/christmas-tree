@@ -44,6 +44,7 @@ test('header bảo mật & CSP', async () => {
   const csp = r.headers.get('content-security-policy');
   assert.match(csp, /default-src 'self'/);
   assert.match(csp, /frame-ancestors 'none'/);
+  assert.match(csp, /frame-src https:\/\/www\.youtube-nocookie\.com/);
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(r.headers.get('x-powered-by'), null);
 });
