@@ -2,7 +2,7 @@ export type Tier = 'low' | 'medium' | 'high';
 
 export interface QualitySettings {
   tier: Tier;
-  /** pixelRatio tối đa 1.5 */
+  /** pixelRatio [min, max] */
   dpr: [number, number];
   shadows: boolean;
   bloom: boolean;
@@ -33,7 +33,7 @@ export interface QualitySettings {
 
 export const QUALITY: Record<Tier, QualitySettings> = {
   high: {
-    tier: 'high', dpr: [1, 1.5], shadows: true, bloom: true, lakeReflector: true, aurora: true,
+    tier: 'high', dpr: [1, 2], shadows: true, bloom: true, lakeReflector: true, aurora: true,
     terrainSegments: 150, mountainSegments: 200, forest: 300, iceSpikes: 56, foliage: 16000,
     lights: 260, ornaments: 96, sparkles: 260, lanterns: 36, snow: 2200,
     houses: 6, smokePerHouse: 36, snowmen: 4, reindeer: 6, trail: 420, photos: 60,
@@ -57,32 +57,9 @@ export const QUALITY: Record<Tier, QualitySettings> = {
 
 export const lowerTier = (t: Tier): Tier => (t === 'high' ? 'medium' : 'low');
 
-/** Đoán cấp máy ban đầu; khi chạy sẽ tự giảm thêm nếu FPS thấp. */
+/** Luôn dùng mức cao nhất (không tự dò máy, không tự giảm). Vẫn cho phép ép thủ công qua ?q=low|medium|high. */
 export function detectTier(): Tier {
   const q = new URLSearchParams(location.search).get('q');
   if (q === 'low' || q === 'medium' || q === 'high') return q;
-
-  const nav = navigator as Navigator & { deviceMemory?: number };
-  const cores = nav.hardwareConcurrency || 4;
-  const mem = nav.deviceMemory ?? 4;
-  const coarse = matchMedia('(pointer: coarse)').matches;
-  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (coarse && navigator.maxTouchPoints > 1);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let software = false;
-  try {
-    const c = document.createElement('canvas');
-    const gl = c.getContext('webgl2');
-    if (!gl) return 'low';
-    const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const renderer = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
-    software = /swiftshader|llvmpipe|software|basic render/i.test(renderer);
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-  } catch {
-    return 'low';
-  }
-
-  if (software || cores <= 2 || mem <= 2 || reduced) return 'low';
-  if (mobile) return cores >= 8 && mem >= 6 ? 'medium' : 'low';
-  return cores >= 8 ? 'high' : 'medium';
+  return 'high';
 }

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { api, ApiError, type Me, type Photo, type Role } from './api';
 import { probeAssets, type AssetInfo } from './assets';
 import { dropGift, gallery, motion, setCursor, setDay, setPhotoMode, setScatter, startGrow, stepPhoto } from './motion';
-import { detectTier, lowerTier, QUALITY, type Tier } from './quality';
+import { detectTier, QUALITY, type Tier } from './quality';
 import { Login } from './ui/Login';
 import { Intro, WishCard } from './ui/Intro';
 import { PhotoModal } from './ui/PhotoModal';
@@ -23,7 +23,7 @@ export default function App() {
   const [me, setMe] = useState<Me | null>(null);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [assets, setAssets] = useState<AssetInfo | null>(null);
-  const [tier, setTier] = useState<Tier>(() => detectTier());
+  const [tier] = useState<Tier>(() => detectTier());
   const [sceneReady, setSceneReady] = useState(false);
   const [progress, setProgress] = useState({ v: 0.08, label: 'Đang mở hộp quà…' });
   const [hidden, setHidden] = useState(() => document.hidden);
@@ -37,7 +37,6 @@ export default function App() {
   const [gestureOn, setGestureOn] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
-  const lastDecline = useRef(0);
 
   const loadSession = useCallback(async () => {
     try {
@@ -108,13 +107,8 @@ export default function App() {
     return () => window.clearInterval(id);
   }, [gestureOn]);
 
-  const onDecline = useCallback(() => {
-    if (new URLSearchParams(location.search).has('lock')) return; // ?lock=1: giữ nguyên mức chất lượng
-    const now = performance.now();
-    if (now - lastDecline.current < 5000) return;
-    lastDecline.current = now;
-    setTier((t) => lowerTier(t));
-  }, []);
+  // Luôn giữ chất lượng cao nhất, không tự giảm khi FPS thấp.
+  const onDecline = useCallback(() => undefined, []);
 
   const logout = async () => {
     await api.logout().catch(() => undefined);
@@ -203,7 +197,7 @@ export default function App() {
       {phase === 'main' && (
         <>
           <div className="hud top">
-            <span className="chip" title="Chất lượng hiển thị (tự giảm nếu máy yếu)">
+            <span className="chip" title="Chất lượng hiển thị (luôn ở mức cao nhất)">
               {tier === 'high' ? '✨ Cao' : tier === 'medium' ? '⚡ Vừa' : '🍃 Nhẹ'}
             </span>
             <button className="chip" onClick={logout}>
