@@ -286,3 +286,18 @@ html, body, #root {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); transition: transform 0.25s ease; z-index: 4; }
 .cute .close:hover { transform: rotate(90deg) scale(1.08); }
 @media (prefers-reduced-motion: reduce) { .cute .bow, .cute .sprinkle { animation: none; } }
+
+/* Camera thu gọn: video vẫn chạy (Chrome không tạm dừng vì vẫn nằm trong khung nhìn) nhưng gần như vô hình */
+.gesture .cam-toggle { justify-self: start; }
+.gesture.mini { display: flex; align-items: center; gap: 8px; width: auto; max-width: min(300px, calc(100vw - 24px)); padding: 6px 10px 6px 8px; }
+.gesture.mini video { position: absolute; left: 8px; top: 8px; width: 4px; height: 3px; opacity: 0.01; pointer-events: none; }
+.gesture.mini .gesture-badge { min-height: 0; flex: 1; min-width: 0; }
+.gesture.mini .gesture-badge .ring { width: 38px; height: 38px; }
+.gesture.mini .gesture-badge .g-icon { width: 32px; height: 32px; font-size: 1.1rem; }
+.gesture.mini .gesture-badge .g-label { font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gesture.mini .gesture-info { display: flex; flex-direction: column; align-items: flex-end; gap: 0; }
+.gesture.mini .gesture-info .muted, .gesture.mini .gesture-info .link:not(.cam-toggle) { display: none; }
+.gesture.mini .cam-toggle { white-space: nowrap; }
+.gesture .rec { position: absolute; left: -4px; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: #ff3b4f;
+  box-shadow: 0 0 0 2px #fff, 0 0 10px #ff3b4f; animation: recPulse 1.6s ease-in-out infinite; }
+@keyframes recPulse { 50% { opacity: 0.45; } }

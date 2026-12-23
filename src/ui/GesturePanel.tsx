@@ -49,6 +49,13 @@ export function GesturePanel({ onClose, onOpenPhoto, onClosePhoto, onDay, onScat
   const [flash, setFlash] = useState<{ icon: string; label: string } | null>(null);
   const [help, setHelp] = useState(() => !localStorage.getItem('xmas-gesture-help-seen'));
   const [fps, setFps] = useState(0);
+  // Ẩn khung xem trước: camera + nhận diện vẫn chạy, chỉ thu gọn video cho đỡ chiếm màn hình
+  const [mini, setMini] = useState(() => localStorage.getItem('xmas-cam-mini') === '1');
+  const toggleMini = () =>
+    setMini((v) => {
+      localStorage.setItem('xmas-cam-mini', v ? '0' : '1');
+      return !v;
+    });
   const cb = useRef({ onOpenPhoto, onClosePhoto, onDay, onScatter });
   cb.current = { onOpenPhoto, onClosePhoto, onDay, onScatter };
 
@@ -149,8 +156,9 @@ export function GesturePanel({ onClose, onOpenPhoto, onClosePhoto, onDay, onScat
 
   return (
     <>
-      <div className="gesture card">
-        <video ref={video} playsInline muted aria-label="Camera xem trước" />
+      <div className={`gesture card ${mini ? 'mini' : ''}`}>
+        <video ref={video} playsInline muted aria-label="Camera xem trước" aria-hidden={mini} />
+        {mini && <span className="rec" title="Camera đang bật" aria-label="Camera đang bật" />}
         <div className={`gesture-badge ${flash ? 'fired' : ''}`} aria-live="polite">
           <span className="ring" style={{ ['--p' as string]: holding ? progress : flash ? 1 : 0 }}>
             <span className="g-icon">{ui.icon}</span>
@@ -158,6 +166,9 @@ export function GesturePanel({ onClose, onOpenPhoto, onClosePhoto, onDay, onScat
           <span className="g-label">{error ? '⚠️ ' + error : pose === 'none' && !flash ? status : ui.label}</span>
         </div>
         <div className="gesture-info">
+          <button className="link small cam-toggle" onClick={toggleMini} aria-pressed={mini}>
+            {mini ? '📷 Hiện camera' : '🙈 Ẩn camera'}
+          </button>
           <span className="muted small">🔒 Xử lý trên máy bạn, không gửi hình đi đâu.{fps ? ` · ${fps} lần/giây` : ''}</span>
           <button className="link small" onClick={() => setHelp((v) => !v)}>
             {help ? 'Ẩn hướng dẫn' : '❔ Hướng dẫn cử chỉ'}
