@@ -136,6 +136,14 @@ function Foliage({ count }: { count: number }) {
             // làn sóng sáng quét từ gốc lên ngọn (cả ngày lẫn đêm)
             float wave = exp(-pow((vT - uWave) / 0.045, 2.0));
             col += vec3(0.55, 0.75, 0.35) * wave * (0.35 + 0.5 * uNight) * (0.6 + 0.8 * vRand);
+            // lấp lánh ánh sáng trên hạt lá xanh: ~22% hạt chớp sáng từng nhịp (xung nhọn), có điểm sáng trắng ở tâm hạt
+            float sp = step(0.78, fract(vRand * 53.17 + 0.31));
+            float ph = uTime * (0.8 + fract(vRand * 29.3) * 1.6) + vRand * 100.0;
+            float pulse = pow(max(0.0, sin(ph)), 12.0);
+            float core = smoothstep(0.22, 0.0, length(c));
+            vec3 sparkCol = mix(vec3(0.55, 1.0, 0.65), vec3(1.0, 0.98, 0.85), core);
+            col += sparkCol * sp * pulse * (0.9 + 1.6 * uNight) * (0.5 + 0.8 * core);
+            col += vec3(0.25, 0.7, 0.4) * sp * 0.05 * uNight; // quầng xanh nền cho hạt lấp lánh
             if (vGlint > 0.5) {
               float tw = 0.5 + 0.5 * sin(uTime * (1.5 + vRand * 2.5) + vRand * 60.0);
               vec3 gold = mix(vec3(1.0, 0.64, 0.18), vec3(0.88, 0.92, 1.0), step(0.5, fract(vRand * 13.0)));
